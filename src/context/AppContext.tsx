@@ -1094,9 +1094,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     faceProfiles: setFaceProfiles,
     offerLetters: setOfferLetters,
     paymentVerifications: (data: PaymentVerificationItem[]) => {
+      // Deduplicate strictly by payment ID — each unique ID is an independent transaction
       const seen = new Set<string>();
       const deduped = (data || []).filter((p) => {
-        const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
+        const key = p.id || `${p.telecallerName}_${p.dealAmount}_${p.timestamp}`;
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
@@ -2141,10 +2142,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       followUpDate: followUpDate || existingLead.followUpDate,
       customerName: customerDetails?.customerName || existingLead.customerName || existingLead.name,
       customerPhone: customerDetails?.customerPhone || existingLead.customerPhone || existingLead.phone,
-      customerBankName: customerDetails?.customerBankName || existingLead.customerBankName,
-      customerAccountNumber: customerDetails?.customerAccountNumber || existingLead.customerAccountNumber,
-      customerIfscCode: customerDetails?.customerIfscCode || existingLead.customerIfscCode,
-      customerUpiId: customerDetails?.customerUpiId || existingLead.customerUpiId,
+      customerBankName: (customerDetails?.customerBankName && customerDetails.customerBankName.trim()) ? customerDetails.customerBankName.trim() : (existingLead.customerBankName || undefined),
+      customerAccountNumber: (customerDetails?.customerAccountNumber && customerDetails.customerAccountNumber.trim()) ? customerDetails.customerAccountNumber.trim() : (existingLead.customerAccountNumber || undefined),
+      customerIfscCode: (customerDetails?.customerIfscCode && customerDetails.customerIfscCode.trim()) ? customerDetails.customerIfscCode.trim() : (existingLead.customerIfscCode || undefined),
+      customerUpiId: (customerDetails?.customerUpiId && customerDetails.customerUpiId.trim()) ? customerDetails.customerUpiId.trim() : (existingLead.customerUpiId || undefined),
       updatedAt: nowIso,
     };
 
@@ -2232,16 +2233,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         customerUpiId: targetLead.customerUpiId,
       };
       setPaymentVerifications(prev => {
-        const withoutDup = prev.filter(p => 
-          p.id !== payId && 
-          !(
-            (p.companyName || p.leadName || '').trim().toLowerCase() === (targetLead.company || targetLead.name || '').trim().toLowerCase() &&
-            (p.telecallerName || '').trim().toLowerCase() === (targetLead.assignedToEmployeeName || '').trim().toLowerCase() &&
-            p.dealAmount === dealAmountNum &&
-            p.status === 'PENDING_HR_AUDIT'
-          )
+        // Only remove if the same payment ID AND it was still pending (not yet approved by HR/Admin).
+        // NEVER remove a VERIFIED record — that caused the subtraction bug for repeat customers.
+        const withoutPending = prev.filter(p =>
+          !(p.id === payId && p.status === 'PENDING_HR_AUDIT')
         );
-        return [newPayment, ...withoutDup];
+        return [newPayment, ...withoutPending];
       });
       // Note: api.updateAssignedLead on server automatically creates the verified payment entry in SQLite
     }

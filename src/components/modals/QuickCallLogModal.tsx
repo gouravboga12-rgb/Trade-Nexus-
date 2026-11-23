@@ -134,10 +134,10 @@ export const QuickCallLogModal: React.FC = () => {
           mappedStatus === 'CONVERTED' ? {
             customerName: customerName.trim() || activeCallingLead.name,
             customerPhone: customerPhone.trim() || activeCallingLead.phone,
-            customerBankName: payMethod === 'BANK' ? customerBankName.trim() : undefined,
-            customerAccountNumber: payMethod === 'BANK' ? customerAccountNumber.trim() : undefined,
-            customerIfscCode: payMethod === 'BANK' ? customerIfscCode.trim().toUpperCase() : undefined,
-            customerUpiId: payMethod === 'UPI' ? customerUpiId.trim() : undefined,
+            customerBankName: payMethod === 'BANK' && customerBankName.trim() ? customerBankName.trim() : undefined,
+            customerAccountNumber: payMethod === 'BANK' && customerAccountNumber.trim() ? customerAccountNumber.trim() : undefined,
+            customerIfscCode: payMethod === 'BANK' && customerIfscCode.trim() ? customerIfscCode.trim().toUpperCase() : undefined,
+            customerUpiId: payMethod === 'UPI' && customerUpiId.trim() ? customerUpiId.trim() : undefined,
           } : undefined
         );
       } else {

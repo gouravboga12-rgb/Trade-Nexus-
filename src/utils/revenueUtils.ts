@@ -107,5 +107,24 @@ export function matchLeadsToPayments(
     result.set(lead.id, match);
   }
 
+  // Pass 3: match by customer phone or repeat transaction id (pay-tx-<leadId>-*)
+  for (const lead of byAge) {
+    if (result.has(lead.id)) continue;
+    const cleanLeadPhone = (lead.phone || lead.customerPhone || '').replace(/\D/g, '');
+    const candidates = pool
+      .filter((p) => !used.has(p.id))
+      .filter((p) => {
+        if (p.id.startsWith(`pay-tx-${lead.id}-`)) return true;
+        const pPhone = (p.customerPhone || '').replace(/\D/g, '');
+        return cleanLeadPhone && pPhone && cleanLeadPhone === pPhone;
+      })
+      .sort((a, b) => (STATUS_PRIORITY[a.status] ?? 9) - (STATUS_PRIORITY[b.status] ?? 9));
+    const match = candidates[0];
+    if (match) {
+      used.add(match.id);
+      result.set(lead.id, match);
+    }
+  }
+
   return result;
 }

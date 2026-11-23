@@ -223,7 +223,20 @@ export const ClientsPipelineView: React.FC = () => {
                 : status === 'REJECTED'
                 ? { label: 'Payment Rejected', cls: 'text-rose-800 bg-rose-100/80', icon: 'text-rose-600' }
                 : { label: 'No Payment Record — Not Counted', cls: 'text-slate-700 bg-slate-100', icon: 'text-slate-500' };
-            const amount = pay?.dealAmount ?? lead.dealValue ?? 0;
+
+            // Calculate total customer revenue across all transactions for repeat customers
+            const cleanLeadPhone = (lead.phone || lead.customerPhone || '').replace(/\D/g, '');
+            const allCustomerPayments = myPayments.filter(p => 
+              p.id === `pay-${lead.id}` || 
+              p.id.startsWith(`pay-tx-${lead.id}-`) ||
+              (cleanLeadPhone && (p.customerPhone || '').replace(/\D/g, '') === cleanLeadPhone)
+            );
+            const customerVerifiedTotal = allCustomerPayments
+              .filter(p => p.status === 'VERIFIED')
+              .reduce((sum, p) => sum + (Number(p.dealAmount) || 0), 0);
+            const amount = customerVerifiedTotal > 0 
+              ? customerVerifiedTotal 
+              : (pay?.dealAmount ?? lead.dealValue ?? 0);
             return (
             <div 
               key={lead.id} 

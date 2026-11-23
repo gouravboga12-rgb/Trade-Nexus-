@@ -568,11 +568,12 @@ export const AdminDashboardView: React.FC = () => {
     });
   }, [teamMembers, approvedLeaveEmpIds, isNonWorkingDay, isPastShiftStartTime]);
   
-  // Deduplicate won deal payment verifications to avoid double cards in Needs Your Attention & Ledger
+  // Deduplicate strictly by payment ID — each unique ID is a legitimate independent transaction.
+  // Name/amount-based dedup was silently discarding real repeat-customer payments (₹45,000+ hidden).
   const uniquePayments = useMemo<PaymentVerificationItem[]>(() => {
     const seen = new Set<string>();
     return paymentVerifications.filter((p: PaymentVerificationItem) => {
-      const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
+      const key = p.id || `${p.telecallerName}_${p.dealAmount}_${p.timestamp}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;

@@ -226,11 +226,12 @@ export const DesktopAdminView: React.FC<DesktopAdminViewProps> = ({
   const presentToday = teamMembers.filter((m) => m.attendanceStatus === 'PRESENT').length;
   const callsToday = teamMembers.reduce((sum, m) => sum + (m.dialsToday || 0), 0);
 
-  // Deduplicate won deal payment verifications to avoid double cards in Needs Your Attention & Ledger
+  // Deduplicate strictly by payment ID — each unique ID is a legitimate independent transaction.
+  // Name/amount-based dedup was silently discarding real repeat-customer payments.
   const uniquePayments = useMemo<PaymentVerificationItem[]>(() => {
     const seen = new Set<string>();
     return paymentVerifications.filter((p: PaymentVerificationItem) => {
-      const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
+      const key = p.id || `${p.telecallerName}_${p.dealAmount}_${p.timestamp}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;

@@ -351,12 +351,14 @@ export const HrDashboardView: React.FC = () => {
   const totalActivities = teamMembers.reduce((sum, m) => sum + (m.dialsToday || 0), 0);
   const totalGoalCalls = teamMembers.reduce((sum, m) => sum + (m.goalCalls || 0), 0);
   
-  // Authentic verified payments matching Admin Dashboard
   const todayYMD = getTodayDateIST();
+
+  // Deduplicate strictly by payment ID — each unique ID is a legitimate independent transaction.
+  // Name/amount-based dedup was silently discarding real repeat-customer payments.
   const uniquePayments = useMemo(() => {
     const seen = new Set<string>();
     return (paymentVerifications || []).filter((p) => {
-      const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
+      const key = p.id || `${p.telecallerName}_${p.dealAmount}_${p.timestamp}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;

@@ -645,24 +645,21 @@ router.put('/:id', (req: Request, res: Response) => {
       now, id
     );
 
-    // If deal converted, automatically ensure payment_verifications has a pending audit entry with customer details
+    // If deal converted, handle multi-transaction repeat customer logic
     if (merged.status === 'CONVERTED' && merged.dealValue && merged.dealValue > 0) {
       try {
         const payId = `pay-${id}`;
         const cleanCompany = (merged.company || merged.name || 'Direct Client').trim();
         const callerName = (merged.assignedToEmployeeName || 'Employee').trim();
         const custPhone = (merged.customerPhone || merged.phone || '').trim();
-        const existingPay = db.prepare(`
-          SELECT id FROM payment_verifications 
-          WHERE id = ? OR utrNumber = ? OR (
-            LOWER(TRIM(COALESCE(companyName, leadName, ''))) = LOWER(TRIM(?)) AND
-            LOWER(TRIM(COALESCE(telecallerName, ''))) = LOWER(TRIM(?)) AND
-            dealAmount = ? AND
-            status = 'PENDING_HR_AUDIT'
-          )
-        `).get(payId, `LEAD-${id}`, cleanCompany, callerName, merged.dealValue) as any;
 
-        if (!existingPay) {
+        // Check by exact ID only — no loose name/amount matching
+        const exactMatch = db.prepare(
+          'SELECT id, status, dealAmount FROM payment_verifications WHERE id = ?'
+        ).get(payId) as any;
+
+        if (!exactMatch) {
+          // No payment exists yet: create new PENDING_HR_AUDIT transaction
           db.prepare(`
             INSERT INTO payment_verifications (
               id, leadName, companyName, telecallerName, dealAmount, utrNumber, paymentMode, timestamp, status,
@@ -673,30 +670,78 @@ router.put('/:id', (req: Request, res: Response) => {
             merged.dealValue, `TXN-${id.slice(-6).toUpperCase()}`,
             merged.customerUpiId ? 'UPI Transfer' : 'Bank Wire / Transfer',
             getTodayDateIST(), 'PENDING_HR_AUDIT',
-            merged.customerName || merged.name, custPhone || null, merged.customerBankName || null,
-            merged.customerAccountNumber || null, merged.customerIfscCode || null, merged.customerUpiId || null
+            merged.customerName || merged.name, custPhone || null,
+            merged.customerBankName || null, merged.customerAccountNumber || null,
+            merged.customerIfscCode || null,
+            (merged.customerUpiId && String(merged.customerUpiId).trim()) ? String(merged.customerUpiId).trim() : null
           );
-          console.log(`[assignedLeads] Auto-created payment verification for won deal ${id}`);
-        } else {
-          // Update customer banking info if already exists
-          db.prepare(`
-            UPDATE payment_verifications
-            SET customerName = COALESCE(?, customerName),
+          console.log(`[assignedLeads] Created new payment verification for deal ${id}`);
+        } else if (exactMatch.status === 'VERIFIED') {
+          // Original payment already VERIFIED — check if this is a new/different amount
+          if (Number(merged.dealValue) !== Number(exactMatch.dealAmount)) {
+            // Different amount: create an ADDITIONAL transaction (never touch verified record)
+            const newPayId = `pay-tx-${id}-${Date.now()}`;
+            db.prepare(`
+              INSERT INTO payment_verifications (
+                id, leadName, companyName, telecallerName, dealAmount, utrNumber, paymentMode, timestamp, status,
+                customerName, customerPhone, customerBankName, customerAccountNumber, customerIfscCode, customerUpiId
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            `).run(
+              newPayId, merged.name, cleanCompany, callerName,
+              merged.dealValue,
+              `TXN-ADDL-${id.slice(-6).toUpperCase()}-${Date.now().toString().slice(-4)}`,
+              merged.customerUpiId ? 'UPI Transfer' : 'Bank Wire / Transfer',
+              getTodayDateIST(), 'PENDING_HR_AUDIT',
+              merged.customerName || merged.name, custPhone || null,
+              merged.customerBankName || null, merged.customerAccountNumber || null,
+              merged.customerIfscCode || null,
+              (merged.customerUpiId && String(merged.customerUpiId).trim()) ? String(merged.customerUpiId).trim() : null
+            );
+            console.log(`[assignedLeads] Created additional payment tx ${newPayId} for repeat customer on deal ${id}`);
+          } else {
+            // Same amount already verified: only update banking details non-destructively
+            db.prepare(`
+              UPDATE payment_verifications SET
+                customerName = COALESCE(?, customerName),
                 customerPhone = COALESCE(?, customerPhone),
-                customerBankName = COALESCE(?, customerBankName),
-                customerAccountNumber = COALESCE(?, customerAccountNumber),
-                customerIfscCode = COALESCE(?, customerIfscCode),
-                customerUpiId = COALESCE(?, customerUpiId),
-                dealAmount = ?
+                customerBankName = COALESCE(NULLIF(?, ''), customerBankName),
+                customerAccountNumber = COALESCE(NULLIF(?, ''), customerAccountNumber),
+                customerIfscCode = COALESCE(NULLIF(?, ''), customerIfscCode),
+                customerUpiId = COALESCE(NULLIF(?, ''), customerUpiId)
+              WHERE id = ?
+            `).run(
+              merged.customerName || merged.name, custPhone || null,
+              merged.customerBankName || null, merged.customerAccountNumber || null,
+              merged.customerIfscCode || null,
+              (merged.customerUpiId && String(merged.customerUpiId).trim()) ? String(merged.customerUpiId).trim() : null,
+              exactMatch.id
+            );
+          }
+        } else if (exactMatch.status === 'PENDING_HR_AUDIT') {
+          // Existing PENDING record: update amount & banking details in-place (rep editing before approval)
+          db.prepare(`
+            UPDATE payment_verifications SET
+              dealAmount = ?,
+              paymentMode = ?,
+              customerName = COALESCE(?, customerName),
+              customerPhone = COALESCE(?, customerPhone),
+              customerBankName = COALESCE(NULLIF(?, ''), customerBankName),
+              customerAccountNumber = COALESCE(NULLIF(?, ''), customerAccountNumber),
+              customerIfscCode = COALESCE(NULLIF(?, ''), customerIfscCode),
+              customerUpiId = COALESCE(NULLIF(?, ''), customerUpiId)
             WHERE id = ?
           `).run(
-            merged.customerName || merged.name, custPhone || null, merged.customerBankName || null,
-            merged.customerAccountNumber || null, merged.customerIfscCode || null, merged.customerUpiId || null,
-            merged.dealValue, existingPay.id
+            merged.dealValue,
+            (merged.customerUpiId && String(merged.customerUpiId).trim()) ? 'UPI Transfer' : 'Bank Wire / Transfer',
+            merged.customerName || merged.name, custPhone || null,
+            merged.customerBankName || null, merged.customerAccountNumber || null,
+            merged.customerIfscCode || null,
+            (merged.customerUpiId && String(merged.customerUpiId).trim()) ? String(merged.customerUpiId).trim() : null,
+            exactMatch.id
           );
         }
       } catch (err) {
-        console.warn('[assignedLeads] Failed to create payment verification for converted deal:', err);
+        console.warn('[assignedLeads] payment sync error:', err);
       }
     }
 
@@ -763,18 +808,13 @@ router.delete('/:id', (req: Request, res: Response) => {
     const deleteTransaction = db.transaction(() => {
       // 1. If lead was converted, remove or roll back corresponding payment verification
       try {
-        const queryParams: any[] = [`pay-${id}`, `LEAD-${id}`];
-        let queryCondition = `id = ? OR utrNumber = ?`;
-
-        if (leadCompany || leadName) {
-          queryCondition += ` OR (
-            LOWER(TRIM(COALESCE(companyName, leadName, ''))) = LOWER(TRIM(?)) AND
-            dealAmount = ?
-          )`;
-          queryParams.push(leadCompany || leadName, leadDealVal);
-        }
-
-        const linkedPayments = db.prepare(`SELECT * FROM payment_verifications WHERE ${queryCondition}`).all(...queryParams) as any[];
+        // Safe deletion: match payments by explicit lead ID only — never by loose company/name matching
+        // which can cascade-delete payments for different customers sharing the same name or amount
+        const queryParams: any[] = [`pay-${id}`, `LEAD-${id}`, `%pay-tx-${id}-%`];
+        const linkedPayments = db.prepare(`
+          SELECT * FROM payment_verifications 
+          WHERE id = ? OR utrNumber = ? OR id LIKE ?
+        `).all(...queryParams) as any[];
 
         for (const p of linkedPayments) {
           if (p.status === 'VERIFIED') {

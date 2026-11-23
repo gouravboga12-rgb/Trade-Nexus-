@@ -12,17 +12,6 @@ router.get('/', (req: Request, res: Response) => {
   try {
     const user = req.user;
 
-    // Helper to deduplicate payments
-    const dedupe = (list: any[]) => {
-      const seen = new Set<string>();
-      return list.filter((p) => {
-        const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
-    };
-
     // 1. Telecaller / Employee: Strictly restricted to their own closed deals
     if (user && (user.role === 'telecaller' || user.role === 'employee')) {
       const ownName = user.name || '';
@@ -31,7 +20,7 @@ router.get('/', (req: Request, res: Response) => {
         WHERE LOWER(telecallerName) = LOWER(?)
         ORDER BY createdAt DESC
       `).all(ownName);
-      return res.status(200).json(dedupe(payments));
+      return res.status(200).json(payments);
     }
 
     // 2. Team Leader: Restrict to members in their team group / squad
@@ -61,7 +50,7 @@ router.get('/', (req: Request, res: Response) => {
             WHERE LOWER(telecallerName) IN (${placeholders})
             ORDER BY createdAt DESC
           `).all(...memberNames);
-          return res.status(200).json(dedupe(payments));
+          return res.status(200).json(payments);
         }
         return res.status(200).json([]);
       } else {
@@ -70,13 +59,13 @@ router.get('/', (req: Request, res: Response) => {
           WHERE LOWER(telecallerName) = LOWER(?)
           ORDER BY createdAt DESC
         `).all(user.name);
-        return res.status(200).json(dedupe(payments));
+        return res.status(200).json(payments);
       }
     }
 
     // 3. Admin / HR: Full master payment ledger
     const payments = db.prepare('SELECT * FROM payment_verifications ORDER BY createdAt DESC').all();
-    return res.status(200).json(dedupe(payments));
+    return res.status(200).json(payments);
   } catch (error) {
     return res.status(500).json({ error: (error as Error).message });
   }

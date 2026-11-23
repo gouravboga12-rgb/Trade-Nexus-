@@ -73,14 +73,9 @@ export function computeVerifiedSalesMaps(db: any, targetYearMonth?: string) {
     ORDER BY createdAt ASC
   `).all() as RawPaymentRow[];
 
-  const seen = new Set<string>();
-  const uniqueRows: RawPaymentRow[] = [];
-  for (const p of rows) {
-    const key = `${(p.companyName || p.leadName || '').trim().toLowerCase()}_${(p.telecallerName || '').trim().toLowerCase()}_${p.dealAmount}_${p.status}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    uniqueRows.push(p);
-  }
+  // Every row in payment_verifications with status=VERIFIED is a real, independent transaction.
+  // Do NOT deduplicate by name/amount — that discards legitimate repeat-customer payments.
+  const uniqueRows = rows;
 
   const monthlyByCaller = new Map<string, number>();
   const allTimeByCaller = new Map<string, number>();
