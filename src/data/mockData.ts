@@ -133,7 +133,7 @@ export const INITIAL_RELIEVING_LETTERS: RelievingLetterData[] = [
     designation: 'Digital Marketing Specialist',
     department: 'Marketing & Communications',
     employeeType: 'Full-Time',
-    employeeAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+    employeeAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
     resignationDate: '15 July 2025',
     lastWorkingDate: '31 August 2025',
     joiningDate: '12 January 2024',
@@ -158,7 +158,7 @@ export const INITIAL_INVOICES: InvoiceData[] = [
     fromRole: 'Finance Operations',
     fromPhone: '+919483001083',
     fromEmail: 'hr@tradenexustradesmart.in',
-    fromAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+    fromAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
     items: [
       { id: 'item-1', description: 'Enterprise Trading Suite CRM License (Q2)', quantity: 1, unitPrice: 25000, total: 25000 },
       { id: 'item-2', description: 'Automated AI Lead Routing Engine Setup', quantity: 1, unitPrice: 15000, total: 15000 },

@@ -386,7 +386,7 @@ export const OfferLetterModal: React.FC = () => {
                 <label className="text-[10px] font-bold text-slate-500 block">Company Address</label>
                 <input 
                   type="text" 
-                  value={formData.companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'} 
+                  value={formData.companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'} 
                   onChange={(e) => setFormData({ ...formData, companyAddress: e.target.value })}
                   className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 font-semibold text-slate-800"
                 />
@@ -460,7 +460,7 @@ export const OfferLetterModal: React.FC = () => {
                   </p>
                   <p className="flex items-center gap-2 text-slate-600">
                     <img src={iconPin} alt="Location" className="w-4 h-4 object-contain flex-shrink-0" />
-                    <span>{(!formData.companyAddress || formData.companyAddress.includes('Business Avenue') || formData.companyAddress.includes('Your City')) ? 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102' : formData.companyAddress}</span>
+                    <span>{(!formData.companyAddress || formData.companyAddress.includes('Business Avenue') || formData.companyAddress.includes('Your City') || formData.companyAddress.toLowerCase().includes('westbrook')) ? '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102' : formData.companyAddress}</span>
                   </p>
                   <p className="flex items-center gap-2 text-slate-600">
                     <img src={iconPhone} alt="Phone" className="w-4 h-4 object-contain flex-shrink-0" />

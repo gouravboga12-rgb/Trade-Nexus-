@@ -938,8 +938,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const sanitizeOfferLetter = (l: OfferLetterData): OfferLetterData => ({
     ...l,
     companyName: (!l.companyName || l.companyName === 'Trade Nexus') ? 'Trade nexus trade Smart' : l.companyName,
-    companyAddress: (!l.companyAddress || l.companyAddress.includes('Business Avenue') || l.companyAddress.includes('Your City'))
-      ? 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'
+    companyAddress: (!l.companyAddress || l.companyAddress.includes('Business Avenue') || l.companyAddress.includes('Your City') || l.companyAddress.toLowerCase().includes('westbrook'))
+      ? '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
       : l.companyAddress,
     companyPhone: (!l.companyPhone || l.companyPhone.includes('98765') || l.companyPhone.includes('8333909139'))
       ? '+919483001083'
@@ -972,7 +972,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         location: 'Bengaluru Corporate HQ',
         issuedDate: profile.joinDate || '',
         companyName: 'Trade nexus trade Smart',
-        companyAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+        companyAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
         companyPhone: '+919483001083',
         companyEmail: 'hr@tradenexustradesmart.in',
         companyWebsite: 'tradenexustradesmart.co.in',
@@ -1040,7 +1040,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         fromRole: 'Lead Account Executive',
         fromPhone: '+919483001083',
         fromEmail: 'hr@tradenexustradesmart.in',
-        fromAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+        fromAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
         items: [
           { id: 'item-1', description: 'Enterprise Trading Suite CRM License (Q2)', quantity: 1, unitPrice: 25000, total: 25000 },
           { id: 'item-2', description: 'Automated AI Lead Routing Engine Setup', quantity: 1, unitPrice: 15000, total: 15000 },
@@ -2637,7 +2637,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       dob: data.dob,
       emergencyPhone: data.emergencyPhone || data.phone,
       employeeType: data.employeeType,
-      companyAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone: '+919483001083',
       companyEmail: 'hr@tradenexustradesmart.in',
       companyWebsite: 'tradenexustradesmart.co.in',
@@ -2686,7 +2686,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       employeeType: data.employeeType || 'Full Time',
       salaryType: data.salaryType || 'Monthly Gross / Annual CTC',
       companyName: data.companyName || 'Trade nexus trade Smart',
-      companyAddress: data.companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress: data.companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone: data.companyPhone || '+919483001083',
       companyEmail: data.companyEmail || 'hr@tradenexustradesmart.in',
       companyWebsite: data.companyWebsite || 'tradenexustradesmart.co.in',
@@ -2712,7 +2712,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         dob: data.dob || '05/11/1997',
         phone: data.phone || '9876543210',
         empType: data.employeeType || 'Full - Time',
-        address: 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102',
+        address: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
         email: 'hr@tradenexustradesmart.in',
         website: 'tradenexustradesmart.co.in',
         companyPhone: '+919483001083',

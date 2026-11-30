@@ -48,7 +48,7 @@ export const GenerateRelievingLetterModal: React.FC<GenerateRelievingLetterModal
   const [designation, setDesignation] = useState('Digital Marketing Specialist');
   const [department, setDepartment] = useState('Marketing & Communications');
   const [employeeType, setEmployeeType] = useState('Full-Time');
-  const [employeeAddress, setEmployeeAddress] = useState('RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102');
+  const [employeeAddress, setEmployeeAddress] = useState('7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102');
   const [resignationDate, setResignationDate] = useState('15 July 2025');
   const [lastWorkingDate, setLastWorkingDate] = useState('31 August 2025');
   const [joiningDate, setJoiningDate] = useState('12 January 2024');

@@ -58,7 +58,7 @@ function drawCorporateFooter(
     doc.rect(0, footerY, pageWidth, footerH).fill('#081031');
     doc.rect(0, footerY, pageWidth, 2).fill('#00C9A7');
     doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#CBD5E1').text(
-      'Trade nexus trade Smart HQ  •  RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102  •  hr@tradenexustradesmart.in  •  +919483001083',
+      'Trade nexus trade Smart HQ  •  7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102  •  hr@tradenexustradesmart.in  •  +919483001083',
       0,
       footerY + 18,
       { align: 'center', width: pageWidth }
@@ -192,8 +192,8 @@ export async function generateOfferLetterPdf(data: {
   const companyName = (!rawCompanyName || rawCompanyName === 'Trade Nexus') ? 'Trade nexus trade Smart' : rawCompanyName;
 
   const rawCompanyAddress = (data as any).companyAddress;
-  const companyAddress = (!rawCompanyAddress || rawCompanyAddress.includes('Business Avenue') || rawCompanyAddress.includes('Your City'))
-    ? 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102'
+  const companyAddress = (!rawCompanyAddress || rawCompanyAddress.includes('Business Avenue') || rawCompanyAddress.includes('Your City') || rawCompanyAddress.toLowerCase().includes('westbrook'))
+    ? '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
     : rawCompanyAddress;
 
   const rawCompanyPhone = (data as any).companyPhone;
@@ -486,7 +486,7 @@ export async function generateRelievingLetterPdf(employee: any, relievingLetter:
   const empCode = relievingLetter.empCode || employee.empCode || 'TNX-042';
   const role = relievingLetter.designation || employee.role || employee.roleTitle || 'Digital Marketing Specialist';
   const dept = relievingLetter.department || employee.groupName || employee.department || 'Marketing & Communications';
-  const empAddress = relievingLetter.employeeAddress || 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102';
+  const empAddress = relievingLetter.employeeAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
   const resignationDate = relievingLetter.resignationDate || '15 July 2025';
   const lastWorkingDate = relievingLetter.lastWorkingDate || '31 August 2025';
   const issuedDate = relievingLetter.issuedDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -860,7 +860,7 @@ export async function generateTaxInvoicePdf(invoice: any): Promise<Buffer> {
 
   const fromName = invoice.fromName || 'Trade nexus trade Smart';
   const fromPhone = invoice.fromPhone || '+919483001083';
-  const fromAddress = invoice.fromAddress || 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102';
+  const fromAddress = invoice.fromAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
 
   const invNum = invoice.invoiceNumber || 'INV-2026-001';
   const invDate = invoice.date || new Date().toLocaleDateString('en-GB');
@@ -1046,9 +1046,9 @@ export async function generateIdCardPdf(employee: any, cardData?: any): Promise<
 
   // Corporate contact details (always ensure official template values unless explicitly valid custom)
   const rawAddress = cardData?.companyAddress || cardData?.address || employee?.companyAddress || '';
-  const address = (rawAddress && rawAddress !== 'HSR Layout' && !rawAddress.includes('Business Avenue') && !rawAddress.includes('Flat') && !rawAddress.includes('Highrise') && !rawAddress.includes('Your City'))
+  const address = (rawAddress && rawAddress !== 'HSR Layout' && !rawAddress.includes('Business Avenue') && !rawAddress.includes('Flat') && !rawAddress.includes('Highrise') && !rawAddress.includes('Your City') && !rawAddress.toLowerCase().includes('westbrook'))
     ? rawAddress
-    : 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102';
+    : '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
   const rawEmail = cardData?.companyEmail || cardData?.email || employee?.companyEmail || '';
   const email = (rawEmail && !rawEmail.toLowerCase().includes('tradenexus.com'))
     ? rawEmail
@@ -1065,7 +1065,7 @@ export async function generateIdCardPdf(employee: any, cardData?: any): Promise<
   const signatoryRole = cardData?.signatoryRole || employee?.signatoryRole || 'Chief Executive Officer';
 
   const isCustomContact = (
-    address !== 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102' ||
+    address !== '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102' ||
     email !== 'hr@tradenexustradesmart.in' ||
     website !== 'tradenexustradesmart.co.in' ||
     companyPhone !== '+919483001083' ||

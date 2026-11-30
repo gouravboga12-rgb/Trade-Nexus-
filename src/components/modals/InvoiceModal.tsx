@@ -376,7 +376,7 @@ export const InvoiceModal: React.FC = () => {
                   </div>
                   <p className="text-xs text-slate-300 mt-3 max-w-xs leading-relaxed">
                     Trade nexus trade Smart<br />
-                    RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102
+                    7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102
                   </p>
                 </div>
 

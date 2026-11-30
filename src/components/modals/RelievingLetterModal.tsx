@@ -106,7 +106,7 @@ export const RelievingLetterModal: React.FC = () => {
         designation: emp.role,
         department: emp.group ? `${emp.group} Department` : 'Client Acquisition',
         employeeType: 'Full-Time',
-        employeeAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+        employeeAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
         joiningDate: (emp as any).joiningDate || (emp as any).joinDate || '12 January 2024',
         resignationDate: '15 July 2025',
         lastWorkingDate: '31 August 2025',
@@ -303,7 +303,7 @@ export const RelievingLetterModal: React.FC = () => {
                 <p>{formData.department}</p>
                 <p>{formData.employeeType || 'Full-Time'}</p>
                 <p>Employee ID: {formData.empCode || 'TNX-042'}</p>
-                <p className="text-slate-600 font-normal whitespace-pre-line">{formData.employeeAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'}</p>
+                <p className="text-slate-600 font-normal whitespace-pre-line">{formData.employeeAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'}</p>
               </div>
 
               {/* Salutation */}

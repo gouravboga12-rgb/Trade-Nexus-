@@ -282,7 +282,7 @@ export const LegalTermsAndPrivacyView: React.FC<LegalTermsAndPrivacyViewProps> =
                 <p><strong>Company:</strong> Trade Nexus Trade Smart</p>
                 <p><strong>Email:</strong> <a href="mailto:hr@tradenexustradesmart.in" className="text-[#00A88B] underline font-medium">hr@tradenexustradesmart.in</a></p>
                 <p><strong>Phone:</strong> +91 94830 01083</p>
-                <p><strong>Address:</strong> RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102, Karnataka, India</p>
+                <p><strong>Address:</strong> 7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102, Karnataka, India</p>
               </div>
             </section>
 
@@ -424,7 +424,7 @@ export const LegalTermsAndPrivacyView: React.FC<LegalTermsAndPrivacyViewProps> =
               </h3>
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 font-mono text-xs space-y-1 text-slate-700">
                 <p><strong>Company:</strong> Trade nexus trade Smart</p>
-                <p><strong>Corporate Address:</strong> RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102, Karnataka, India</p>
+                <p><strong>Corporate Address:</strong> 7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102, Karnataka, India</p>
                 <p><strong>Official Email:</strong> hr@tradenexustradesmart.in</p>
                 <p><strong>Official Phone:</strong> +919483001083</p>
                 <p><strong>Website:</strong> https://tradenexustradesmart.co.in</p>

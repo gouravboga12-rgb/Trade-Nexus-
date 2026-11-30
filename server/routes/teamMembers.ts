@@ -149,9 +149,9 @@ router.get('/', (req: Request, res: Response) => {
         };
       }
 
-      const finalCompanyAddress = (m.companyAddress && m.companyAddress !== 'HSR Layout' && !m.companyAddress.includes('Business Avenue') && !m.companyAddress.includes('Your City'))
+      const finalCompanyAddress = (m.companyAddress && m.companyAddress !== 'HSR Layout' && !m.companyAddress.includes('Business Avenue') && !m.companyAddress.includes('Your City') && !m.companyAddress.toLowerCase().includes('westbrook'))
         ? m.companyAddress
-        : 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102';
+        : '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
       const finalCompanyPhone = (m.companyPhone && !m.companyPhone.includes('8333909139') && !m.companyPhone.includes('98765'))
         ? m.companyPhone
         : '+919483001083';
@@ -646,7 +646,7 @@ router.post('/', (req: Request, res: Response) => {
       const finalEmployeeType = req.body.employeeType || 'Full Time';
       const finalAvatar = avatar || req.body.avatar || 'TM';
 
-      const finalCompanyAddress = req.body.companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102';
+      const finalCompanyAddress = req.body.companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
       const finalCompanyPhone = req.body.companyPhone || '+919483001083';
       const finalCompanyEmail = req.body.companyEmail || 'hr@tradenexustradesmart.in';
       const finalCompanyWebsite = req.body.companyWebsite || 'tradenexustradesmart.co.in';

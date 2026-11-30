@@ -319,7 +319,7 @@ export function initializeDatabaseSchema() {
       employeeType TEXT DEFAULT 'Full-Time',
       salaryType TEXT DEFAULT 'Monthly Salary',
       companyName TEXT DEFAULT 'Trade nexus trade Smart',
-      companyAddress TEXT DEFAULT 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress TEXT DEFAULT '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone TEXT DEFAULT '+919483001083',
       companyEmail TEXT DEFAULT 'hr@tradenexustradesmart.in',
       companyWebsite TEXT DEFAULT 'tradenexustradesmart.co.in',
@@ -826,7 +826,7 @@ function runMigrations() {
     { table: 'offer_letters', column: 'employeeType',       definition: "TEXT DEFAULT 'Full-Time'" },
     { table: 'offer_letters', column: 'salaryType',         definition: "TEXT DEFAULT 'Monthly Salary'" },
     { table: 'offer_letters', column: 'companyName',        definition: "TEXT DEFAULT 'Trade nexus trade Smart'" },
-    { table: 'offer_letters', column: 'companyAddress',     definition: "TEXT DEFAULT 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'" },
+    { table: 'offer_letters', column: 'companyAddress',     definition: "TEXT DEFAULT '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'" },
     { table: 'offer_letters', column: 'companyPhone',       definition: "TEXT DEFAULT '+919483001083'" },
     { table: 'offer_letters', column: 'companyEmail',       definition: "TEXT DEFAULT 'hr@tradenexustradesmart.in'" },
     { table: 'offer_letters', column: 'companyWebsite',     definition: "TEXT DEFAULT 'tradenexustradesmart.co.in'" },
@@ -960,7 +960,7 @@ function runMigrations() {
     try {
       db.prepare(`
         UPDATE team_members
-        SET companyAddress = 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+        SET companyAddress = '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
             companyPhone = '+919483001083',
             companyEmail = 'hr@tradenexustradesmart.in',
             companyWebsite = 'tradenexustradesmart.co.in',
@@ -971,7 +971,7 @@ function runMigrations() {
       db.prepare(`
         UPDATE offer_letters
         SET companyName = 'Trade nexus trade Smart',
-            companyAddress = 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+            companyAddress = '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
             companyPhone = '+919483001083',
             companyEmail = 'hr@tradenexustradesmart.in',
             companyWebsite = 'tradenexustradesmart.co.in',
@@ -991,6 +991,18 @@ function runMigrations() {
         SET companyName = 'Trade nexus trade Smart',
             signatoryName = 'T. Vidhya Sagar',
             signatoryRole = 'Chief Executive Officer';
+      `).run();
+
+      db.prepare(`
+        UPDATE relieving_letters
+        SET employeeAddress = '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
+        WHERE LOWER(COALESCE(employeeAddress, '')) LIKE '%westbrook%';
+      `).run();
+
+      db.prepare(`
+        UPDATE invoices
+        SET fromAddress = '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
+        WHERE LOWER(COALESCE(fromAddress, '')) LIKE '%westbrook%';
       `).run();
     } catch (migErr) {
       console.warn('[SQLite DB] Company details migration notice:', migErr);

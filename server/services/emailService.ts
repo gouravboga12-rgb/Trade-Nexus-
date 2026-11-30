@@ -45,7 +45,7 @@ export async function verifySmtpConnection(): Promise<{ success: boolean; messag
 }
 
 const OFFICIAL_COMPANY_NAME = 'Trade nexus trade Smart';
-const OFFICIAL_COMPANY_ADDRESS = 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102';
+const OFFICIAL_COMPANY_ADDRESS = '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102';
 const OFFICIAL_COMPANY_PHONE = '+919483001083';
 const OFFICIAL_COMPANY_EMAIL = 'hr@tradenexustradesmart.in';
 const OFFICIAL_COMPANY_WEBSITE = 'tradenexustradesmart.co.in';

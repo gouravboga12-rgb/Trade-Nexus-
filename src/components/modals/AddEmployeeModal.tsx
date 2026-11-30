@@ -91,7 +91,7 @@ export const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({ isOpen, onCl
   const [workLocation, setWorkLocation] = useState('Bengaluru Corporate HQ, India');
   const [salaryType, setSalaryType] = useState('Monthly Salary');
   const [companyName, setCompanyName] = useState('Trade nexus trade Smart');
-  const [companyAddress, setCompanyAddress] = useState('RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102');
+  const [companyAddress, setCompanyAddress] = useState('7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102');
   const [companyPhone, setCompanyPhone] = useState('+919483001083');
   const [companyEmail, setCompanyEmail] = useState('hr@tradenexustradesmart.in');
   const [companyWebsite, setCompanyWebsite] = useState('tradenexustradesmart.co.in');
@@ -361,7 +361,7 @@ export const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({ isOpen, onCl
       issuedDate: offerLetterIssuedDate.trim(),
       salaryType,
       companyName: companyName.trim() || 'Trade nexus trade Smart',
-      companyAddress: companyAddress.trim() || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress: companyAddress.trim() || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone: companyPhone.trim() || '+919483001083',
       companyEmail: companyEmail.trim() || 'hr@tradenexustradesmart.in',
       companyWebsite: companyWebsite.trim() || 'tradenexustradesmart.co.in',

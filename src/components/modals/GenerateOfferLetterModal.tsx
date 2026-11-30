@@ -62,7 +62,7 @@ export const GenerateOfferLetterModal: React.FC<GenerateOfferLetterModalProps> =
 
   // Company Brand & Contact Header
   const [companyName, setCompanyName] = useState('Trade nexus trade Smart');
-  const [companyAddress, setCompanyAddress] = useState('RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102');
+  const [companyAddress, setCompanyAddress] = useState('7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102');
   const [companyPhone, setCompanyPhone] = useState('+919483001083');
   const [companyEmail, setCompanyEmail] = useState('hr@tradenexustradesmart.in');
   const [companyWebsite, setCompanyWebsite] = useState('tradenexustradesmart.co.in');
@@ -526,7 +526,7 @@ export const GenerateOfferLetterModal: React.FC<GenerateOfferLetterModalProps> =
                   type="text"
                   value={companyAddress}
                   onChange={(e) => setCompanyAddress(e.target.value)}
-                  placeholder="RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102"
+                  placeholder="7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102"
                   className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:border-[#00C9A7]"
                 />
               </div>

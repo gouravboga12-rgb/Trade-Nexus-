@@ -717,7 +717,7 @@ router.post('/generate/offer-letter', async (req: Request, res: Response) => {
       location: offerLetter?.location || 'Bengaluru Corporate HQ',
       issuedDate: offerLetter?.issuedDate || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
       companyName: offerLetter?.companyName || 'Trade nexus trade Smart',
-      companyAddress: offerLetter?.companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress: offerLetter?.companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone: offerLetter?.companyPhone || '+919483001083',
       companyEmail: offerLetter?.companyEmail || 'hr@tradenexustradesmart.in',
       companyWebsite: offerLetter?.companyWebsite || 'tradenexustradesmart.co.in',
@@ -914,7 +914,7 @@ router.get('/company-settings', (_req: Request, res: Response) => {
     `).get() as any;
 
     const defaultSettings = {
-      companyAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone: '+919483001083',
       companyEmail: 'hr@tradenexustradesmart.in',
       companyWebsite: 'tradenexustradesmart.co.in',
@@ -922,7 +922,7 @@ router.get('/company-settings', (_req: Request, res: Response) => {
       signatoryRole: 'Chief Executive Officer',
     };
 
-    const finalAddress = (row?.companyAddress && row.companyAddress !== 'HSR Layout' && !row.companyAddress.includes('Business Avenue') && !row.companyAddress.includes('Your City'))
+    const finalAddress = (row?.companyAddress && row.companyAddress !== 'HSR Layout' && !row.companyAddress.includes('Business Avenue') && !row.companyAddress.includes('Your City') && !row.companyAddress.toLowerCase().includes('westbrook'))
       ? row.companyAddress
       : defaultSettings.companyAddress;
 

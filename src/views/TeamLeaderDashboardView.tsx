@@ -201,7 +201,7 @@ export const TeamLeaderDashboardView: React.FC = () => {
           empType: 'Full - Time',
           phone: profile.phone || currentUser?.phone || '',
           avatar: profile.avatar,
-          address: 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102',
+          address: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
           email: 'hr@tradenexustradesmart.in',
           website: 'tradenexustradesmart.co.in',
           companyPhone: '+919483001083',

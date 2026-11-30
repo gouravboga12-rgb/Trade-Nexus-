@@ -10,8 +10,8 @@ router.get('/', (req: Request, res: Response) => {
     const sanitized = letters.map(l => ({
       ...l,
       companyName: (!l.companyName || l.companyName === 'Trade Nexus') ? 'Trade nexus trade Smart' : l.companyName,
-      companyAddress: (!l.companyAddress || l.companyAddress.includes('Business Avenue') || l.companyAddress.includes('Your City'))
-        ? 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'
+      companyAddress: (!l.companyAddress || l.companyAddress.includes('Business Avenue') || l.companyAddress.includes('Your City') || l.companyAddress.toLowerCase().includes('westbrook'))
+        ? '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
         : l.companyAddress,
       companyPhone: (!l.companyPhone || l.companyPhone.includes('98765') || l.companyPhone.includes('8333909139'))
         ? '+919483001083'
@@ -87,7 +87,7 @@ router.post('/', (req: Request, res: Response) => {
       employeeType || 'Full-Time',
       salaryType || 'Monthly Salary',
       companyName || 'Trade nexus trade Smart',
-      companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+      companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
       companyPhone || '+919483001083',
       companyEmail || 'hr@tradenexustradesmart.in',
       companyWebsite || 'tradenexustradesmart.co.in'
@@ -188,7 +188,7 @@ router.put('/:id', (req: Request, res: Response) => {
         body.employeeType || 'Full-Time',
         body.salaryType || 'Monthly Salary',
         body.companyName || 'Trade nexus trade Smart',
-        body.companyAddress || 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+        body.companyAddress || '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
         body.companyPhone || '+919483001083',
         body.companyEmail || 'hr@tradenexustradesmart.in',
         body.companyWebsite || 'tradenexustradesmart.co.in'

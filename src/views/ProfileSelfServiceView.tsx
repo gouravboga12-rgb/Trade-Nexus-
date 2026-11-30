@@ -76,7 +76,7 @@ export const ProfileSelfServiceView: React.FC<ProfileSelfServiceViewProps> = ({ 
     location: 'Bengaluru Corporate HQ',
     issuedDate: profile.joinDate || '01 Jan 2024',
     companyName: 'Trade nexus trade Smart',
-    companyAddress: 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102',
+    companyAddress: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
     companyPhone: '+919483001083',
     companyEmail: 'hr@tradenexustradesmart.in',
     companyWebsite: 'tradenexustradesmart.co.in',
@@ -87,8 +87,8 @@ export const ProfileSelfServiceView: React.FC<ProfileSelfServiceViewProps> = ({ 
   const effectiveOfferLetter: OfferLetterData = {
     ...rawOfferLetter,
     companyName: (!rawOfferLetter.companyName || rawOfferLetter.companyName === 'Trade Nexus') ? 'Trade nexus trade Smart' : rawOfferLetter.companyName,
-    companyAddress: (!rawOfferLetter.companyAddress || rawOfferLetter.companyAddress.includes('Business Avenue') || rawOfferLetter.companyAddress.includes('Your City'))
-      ? 'RR westbrook,6th main HSR layout , beside pizza artistry, Bengaluru 102'
+    companyAddress: (!rawOfferLetter.companyAddress || rawOfferLetter.companyAddress.includes('Business Avenue') || rawOfferLetter.companyAddress.includes('Your City') || rawOfferLetter.companyAddress.toLowerCase().includes('westbrook'))
+      ? '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102'
       : rawOfferLetter.companyAddress,
     companyPhone: (!rawOfferLetter.companyPhone || rawOfferLetter.companyPhone.includes('98765') || rawOfferLetter.companyPhone.includes('8333909139'))
       ? '+919483001083'
@@ -133,7 +133,7 @@ export const ProfileSelfServiceView: React.FC<ProfileSelfServiceViewProps> = ({ 
           empType: 'Full - Time',
           phone: profile.phone || '',
           avatar: profile.avatar,
-          address: 'RR westbrook, 6th main HSR layout, beside pizza artistry, Bengaluru 102',
+          address: '7th Sector, HSR Layout, Near Reliance Digital, Bengaluru - 560102',
           email: 'hr@tradenexustradesmart.in',
           website: 'tradenexustradesmart.co.in',
           companyPhone: '+919483001083',
